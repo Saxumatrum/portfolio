@@ -31,12 +31,12 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "80px 88px",
-          background: "#FBF5EC",
-          color: "#2B1D16",
+          background: "#F3F6FC",
+          color: "#14171F",
           fontFamily: "Inter",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 28, color: "#74625A" }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 22, fontSize: 28, color: "#5B6472" }}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={`data:image/svg+xml;utf8,${encodeURIComponent(LOGO_SVG)}`} width={64} height={64} alt="" />
           {profile.role} · {profile.location}
@@ -45,11 +45,11 @@ export default async function OpengraphImage() {
           <div style={{ fontFamily: "Newsreader", fontSize: 104, lineHeight: 1, letterSpacing: "-0.02em" }}>
             {profile.name}
           </div>
-          <div style={{ marginTop: 28, fontSize: 38, color: "#74625A" }}>{profile.headline}</div>
+          <div style={{ marginTop: 28, fontSize: 38, color: "#5B6472" }}>{profile.headline}</div>
         </div>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 28 }}>
-          <div style={{ color: "#B9481F" }}>adjetei.com</div>
-          <div style={{ display: "flex", gap: 14, color: "#74625A" }}>
+          <div style={{ color: "#1F4FD8" }}>adjetei.com</div>
+          <div style={{ display: "flex", gap: 14, color: "#5B6472" }}>
             <span>LLM apps</span>
             <span>·</span>
             <span>RAG</span>

@@ -1,21 +1,21 @@
 @import "tailwindcss";
 
-/* Warm palette: bright warm-white paper, ink-brown text, terracotta accent. The art-*
+/* Clean palette: white paper, near-black text, deep blue accent, amber highlights. The art-*
    tones are only for illustrations and soft fills, never body text.
    Light only. layout.tsx saves "light" in localStorage "theme", which the /play demos read. */
 :root {
-  --background: #fffdfa;
-  --foreground: #2b1d16;
-  --muted: #74625a;
-  --line: #f1e7dc;
+  --background: #ffffff;
+  --foreground: #14171f;
+  --muted: #5b6472;
+  --line: #e6e9ef;
   --card: #ffffff;
-  --accent: #b9481f;
-  --art-sun: #f0a63a;
-  --art-rose: #e8846a;
-  --art-clay: #c65a32;
-  --art-sage: #8f9d6c;
-  --art-plum: #6e3b4e;
-  --art-sand: #faf0e4;
+  --accent: #1f4fd8;
+  --art-sun: #f5b83d;
+  --art-rose: #9db8f9;
+  --art-clay: #3b6bea;
+  --art-sage: #7cc4a8;
+  --art-plum: #23306b;
+  --art-sand: #f3f6fc;
   color-scheme: only light;
 }
 
@@ -48,7 +48,7 @@ body {
 
 ::selection {
   background: var(--art-sun);
-  color: #2b1d16;
+  color: #14171f;
 }
 
 /* Slow drift for illustration pieces. */
