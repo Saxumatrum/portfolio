@@ -23,7 +23,7 @@ export const profile = {
 export const pitch = {
   title: "AI that answers your enquiries and",
   accent: "books your customers in.",
-  text: "For restaurants, salons, clinics and trades: an assistant on your website or WhatsApp that answers questions day and night, books straight into your diary and hands the tricky ones to you. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
+  text: "For restaurants, salons, clinics and trades: an assistant on your website or WhatsApp that answers questions day and night, gets customers booked in (alongside the booking system you already use, or on its own) and hands the tricky ones to you. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
   niches: [
     { name: "Restaurants", href: "/restaurant-booking-assistant" },
     { name: "Salons and clinics", href: "/salon-clinic-booking-assistant" },
@@ -58,7 +58,7 @@ export const services = [
   {
     title: "Bookings and enquiries on autopilot",
     pitch:
-      "An assistant on your website or WhatsApp that answers menu, price and opening-hours questions, books tables, appointments or visits into your diary, and passes anything unusual to you with a one-line summary.",
+      "An assistant on your website or WhatsApp that answers menu, price and opening-hours questions, gets customers booked in, through your existing booking page or straight into your diary, and passes anything unusual to you with a one-line summary.",
     proof: { name: "FrontDesk", href: "/play/frontdesk" },
     more: [
       { name: "For restaurants", href: "/restaurant-booking-assistant" },

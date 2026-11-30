@@ -6,23 +6,23 @@ const l: Landing = {
   crumb: "Salons and clinics",
   service: "AI appointment booking assistant for salons and clinics",
   description:
-    "An AI receptionist for your salon, barbers, beauty or private clinic: answers questions about treatments, prices and opening hours, books appointments online or on WhatsApp, and passes anything unusual to your team. Try the live demo.",
+    "An AI receptionist for your salon, barbers, beauty or private clinic: answers questions about treatments, prices and opening hours on your website or WhatsApp, gets clients booked in, and passes anything unusual to your team. Works alongside the booking system you already use. Try the live demo.",
   h1: "An AI receptionist for your salon or clinic.",
   intro:
-    "A receptionist on your website or WhatsApp that answers clients' questions and books appointments while you're with a client, or after you've closed. It works from your own price list and rules, and passes anything it shouldn't handle to you.",
+    "A receptionist on your website or WhatsApp that answers clients' questions while you're with a client, or after you've closed, then gets them booked in. Already book online? It sends them to your booking page. If you don't, it can take the booking itself. It works from your own price list and rules, and passes anything it shouldn't handle to you.",
   mailSubject: "Booking assistant for my salon or clinic",
   askLabel: "Ask about your business",
   problems: [
     ["You can't answer mid-appointment", "Your hands are busy, the phone rings out, and the client books somewhere that picked up."],
     ["The same questions, every day", "How much is a full head of highlights? Do you do patch tests? Is there parking? Are you open Saturday?"],
-    ["Booking means a call or a DM", "Clients who think of it at 10pm have to wait until morning, and some forget."],
+    ["Questions come before the booking", "Clients message to ask about price, timing or patch tests before they book, and someone has to stop and reply. Some never hear back in time."],
     ["Some questions need a person", "Medical history, skin reactions, complaints and refunds should go to you, not be guessed at."],
   ],
   doesTitle: "What the receptionist does",
   does: [
     "Answers questions about your treatments, prices, opening hours, location and policies, using only the information you give it.",
-    "Checks free slots for the treatment and day the client wants, and offers the nearest times if one is taken.",
-    "Books the appointment once the client confirms, with their name, phone and any notes.",
+    "Once the question is answered, sends the client to your online booking page to pick a time.",
+    "No online booking? It checks free slots instead, offers the nearest times if one is taken, and books the appointment once the client confirms.",
     "Follows your rules: closed days, how far ahead people can book, which treatments need a consultation or a patch test first.",
     "Passes health questions, complaints, refunds and anything unusual to you with a one-line summary, instead of answering them itself.",
     "Shows you every booking and hand-off, and what it looked up to answer each question.",
@@ -42,7 +42,11 @@ const l: Landing = {
       "On your website as a chat window, and on WhatsApp if you want it there too. Clients don't need to download anything.",
     ],
     [
-      "Can it use the booking system I already have?",
+      "I already have online booking. Do I still need this?",
+      "Your booking page takes bookings, but it doesn't answer questions. This answers what clients ask first, on your website or WhatsApp, then sends them to your booking page. It works alongside the system you already use, so nothing changes for your team.",
+    ],
+    [
+      "Can it book straight into my booking system?",
       "Often, depending on the system. We look at what you use on the first call and I'll tell you plainly what's possible.",
     ],
     [

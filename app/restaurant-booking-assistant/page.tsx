@@ -6,23 +6,23 @@ const l: Landing = {
   crumb: "Restaurants",
   service: "AI booking assistant for restaurants",
   description:
-    "An AI host for your restaurant's website or WhatsApp: answers menu, allergen and opening-hours questions, books tables when you're busy or closed, and hands big groups and complaints to your team. Try the live demo.",
+    "An AI host for your restaurant's website or WhatsApp: answers menu, allergen and opening-hours questions, gets guests booked in when you're busy or closed, and hands big groups and complaints to your team. Works alongside the booking system you already use. Try the live demo.",
   h1: "An AI booking assistant for your restaurant.",
   intro:
-    "A host on your website or WhatsApp that answers guests' questions and books tables while your team is busy, or after you've closed. It works from your own menu and rules, and passes anything unusual to you.",
+    "A host on your website or WhatsApp that answers guests' questions while your team is busy, or after you've closed, then gets them booked in. Already take bookings online? It sends guests to your booking page. If you don't, it can take the booking itself. It works from your own menu and rules, and passes anything unusual to you.",
   mailSubject: "Booking assistant for my restaurant",
   askLabel: "Ask about your restaurant",
   problems: [
     ["The phone rings during service", "Nobody can pick up at 8pm on a Friday, so the booking goes to whoever answers first."],
     ["The same questions, all day", "Are you open Monday? Is there parking? Is the lamb gluten-free? Can I bring the dog?"],
-    ["Bookings only by phone or email", "Guests who find you at 11pm can't book until tomorrow, and many won't come back."],
+    ["Questions come before the booking", "Guests want to check the menu, allergens or the dog policy before they book, and nobody has time to reply during service."],
     ["Allergen questions need care", "A guess is a risk. Answers have to come from your menu, with the right caveats, every time."],
   ],
   doesTitle: "What the assistant does",
   does: [
     "Answers questions about your menu, prices, opening hours, allergens, dogs, parking and anything else, using only the information you give it.",
-    "Checks free tables for the date, time and party size, and suggests the nearest times if a slot is full.",
-    "Takes the booking once the guest confirms, with name, phone and notes like high chairs or allergies.",
+    "Once the question is answered, sends the guest to your online booking page to pick a table.",
+    "No online booking? It checks free tables instead, suggests the nearest times if a slot is full, and takes the booking once the guest confirms, with notes like high chairs or allergies.",
     "Follows your rules: closed days, last bookings, maximum party size online, deposits for large groups.",
     "Passes big groups, private hire, complaints and anything unusual to your team with a one-line summary, instead of making something up.",
     "Shows you every booking and every hand-off, and what it looked up to answer each question.",
@@ -42,7 +42,11 @@ const l: Landing = {
       "On your website as a chat window, and on WhatsApp if you want it there too. Guests don't need to download anything.",
     ],
     [
-      "Can it use the booking system I already have?",
+      "I already take bookings online. Do I still need this?",
+      "Your booking page takes bookings, but it doesn't answer questions about the menu, allergens or parking. This answers them on your website or WhatsApp, then sends guests to your booking page. It works alongside the system you already use, so nothing changes for your team.",
+    ],
+    [
+      "Can it book straight into my booking system?",
       "Often, depending on the system. We look at what you use on the first call and I'll tell you plainly what's possible.",
     ],
     [
