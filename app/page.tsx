@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { AboutMotif, HeroArt, ServicesMotif, WorkMotif } from "./art";
-import { experience, featured, pitch, profile, projects } from "./content";
+import { experience, featured, pitch, profile, projects, services, slug } from "./content";
 import { Arrow, AvailabilityBadge, BookButton } from "./ui";
 
 // Home is a front door: who I am, then three ways in. Detail lives on the
@@ -20,7 +20,7 @@ export default function Home() {
     {
       href: "/services",
       title: "Services",
-      text: "Booking assistants, document assistants, automated data entry and full AI products for your business.",
+      text: "Customer assistants, document assistants, data entry, support triage and full AI products for your business.",
       Motif: ServicesMotif,
       tint: "bg-rose/15",
     },
@@ -46,9 +46,9 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{pitch.text}</p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm">
-            <a href="/play/frontdesk" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
-              Try the live demo
-            </a>
+            <Link href="/work" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
+              Try the live demos
+            </Link>
             {profile.booking ? (
               <BookButton />
             ) : (
@@ -61,9 +61,9 @@ export default function Home() {
             )}
           </div>
           <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {pitch.niches.map((n) => (
-              <Link key={n.href} href={n.href} className="group font-medium text-accent">
-                {n.name} <Arrow />
+            {services.map((s) => (
+              <Link key={s.title} href={`/services#${slug(s.title)}`} className="group font-medium text-accent">
+                {s.short} <Arrow />
               </Link>
             ))}
           </p>

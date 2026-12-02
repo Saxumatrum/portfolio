@@ -19,17 +19,11 @@ export const profile = {
   hiring: "Open to AI / ML engineering roles · remote",
 };
 
-// Home hero: lead with the niche the landing pages serve.
+// Home hero: the whole offer, not one niche. The chips under it come from `services`.
 export const pitch = {
-  title: "AI that answers your enquiries and",
-  accent: "books your customers in.",
-  text: "For restaurants, salons, clinics and trades: an assistant on your website or WhatsApp that answers questions day and night, gets customers booked in (alongside the booking system you already use, or on its own) and hands the tricky ones to you. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
-  niches: [
-    { name: "Restaurants", href: "/restaurant-booking-assistant" },
-    { name: "Salons and clinics", href: "/salon-clinic-booking-assistant" },
-    { name: "Trades", href: "/trades-booking-assistant" },
-    { name: "Invoice data entry", href: "/automate-invoice-data-entry" },
-  ],
+  title: "Practical AI that takes the",
+  accent: "busywork off your hands.",
+  text: "Assistants that answer your customers and get them booked in, answers from your own documents, data entry that does itself, a support inbox that sorts itself, or a full AI product built from scratch. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
 };
 
 // Short data note on /services and the landing pages. Only promises that hold for every build.
@@ -52,11 +46,12 @@ export const privacy = [
   },
 ];
 
-// Freelance offer on /services. `proof` names a project on the Work page that
+// Freelance offer on /services. `short` labels the chip on the home page, which links to #<slug(title)>. `proof` names a project on the Work page that
 // shows the service working; keep every line backed by something real.
 export const services = [
   {
     title: "Bookings and enquiries on autopilot",
+    short: "Bookings and enquiries",
     pitch:
       "An assistant on your website or WhatsApp that answers menu, price and opening-hours questions, gets customers booked in, through your existing booking page or straight into your diary, and passes anything unusual to you with a one-line summary.",
     proof: { name: "FrontDesk", href: "/play/frontdesk" },
@@ -68,12 +63,14 @@ export const services = [
   },
   {
     title: "Chat with your documents",
+    short: "Document assistants",
     pitch:
       "An assistant that answers questions from your own policies, manuals or contracts, and shows the exact passage each answer came from, so your team can check it.",
     proof: { name: "docuchat", href: "/play/docuchat" },
   },
   {
     title: "Automate data entry",
+    short: "Data entry",
     pitch:
       "Turn invoices, receipts, CVs or forms into clean, checked data you can drop into a spreadsheet or your own system, instead of typing it in by hand.",
     proof: { name: "Extractly", href: "/play/extractly" },
@@ -81,12 +78,14 @@ export const services = [
   },
   {
     title: "AI support triage",
+    short: "Support triage",
     pitch:
       "Sort incoming support tickets by urgency, find the right help article and draft a reply for a person to approve, with every step visible.",
     proof: { name: "TriagePilot", href: "/play/triagepilot" },
   },
   {
     title: "Build your AI product",
+    short: "Custom AI products",
     pitch:
       "Take an idea to a live app with accounts, a database, notifications and AI at the core, then hand it over in a state you can keep running.",
     proof: { name: "Unstuck", href: "/work#unstuck" },
@@ -259,3 +258,6 @@ export const skills = [
   { group: "Languages", items: "Python, TypeScript, SQL, Java, C++" },
   { group: "Platforms", items: "Next.js, Supabase, Postgres, MongoDB, Docker, AWS, GCP, Azure, Vercel" },
 ];
+
+// URL fragment for a heading, e.g. "Automate data entry" -> "automate-data-entry".
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");

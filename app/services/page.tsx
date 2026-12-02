@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile, services, steps } from "../content";
+import { profile, services, slug, steps } from "../content";
 import { Arrow, AvailabilityBadge, BookButton, ContactCta, PrivacyNote, SectionTitle } from "../ui";
 import { ServicesMotif } from "../art";
 
@@ -43,7 +43,7 @@ export default function Services() {
         <SectionTitle>What I can build for you</SectionTitle>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
           {services.map((s) => (
-            <div key={s.title} className="flex flex-col rounded-2xl border border-line bg-card p-6">
+            <div key={s.title} id={slug(s.title)} className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-card p-6">
               <h2 className="font-serif text-2xl">{s.title}</h2>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.pitch}</p>
               <Link href={s.proof.href} className="group mt-5 text-sm font-medium text-accent">
