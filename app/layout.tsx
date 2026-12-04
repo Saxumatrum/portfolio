@@ -82,7 +82,7 @@ export default function RootLayout({
           <main>{children}</main>
           <footer className="flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
             <span>
-              © {new Date().getFullYear()} {profile.name}
+              © {new Date().getFullYear()} {profile.name} · Sole trader · {profile.location}, UK
             </span>
             <span>
               <a href={profile.github} className="hover:text-foreground">GitHub</a>

@@ -15,7 +15,7 @@ export const profile = {
   intro:
     "Software engineer with an MSc in Artificial Intelligence (Distinction). Since 2019 I've shipped production software, from recommendation models on live customer data to LLM apps with retrieval, tool-calling agents and structured extraction.",
   // Shown as a badge on the home page and on /services (clients). Recruiters get /hire instead.
-  availability: "Taking on freelance projects · UK and remote",
+  availability: "Taking on projects · based in London, working across the UK",
   hiring: "Open to AI / ML engineering roles · remote",
 };
 

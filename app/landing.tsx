@@ -126,6 +126,10 @@ export function LandingPage({ l }: { l: Landing }) {
 /** Same where-and-how-much answers on every landing page. */
 export const commonFaqs: [string, string][] = [
   [
+    "Who will I be dealing with?",
+    "Me, Adjetei Martey. I'm an AI engineer and a sole trader based in London, so the person you speak to on the first call is the person who builds and looks after it. MSc in AI, and seven years shipping production software.",
+  ],
+  [
     "Where are you based? Do you work with businesses elsewhere?",
     "I'm in London, and everything is set up and run remotely, so I work with businesses anywhere in the UK and abroad.",
   ],
