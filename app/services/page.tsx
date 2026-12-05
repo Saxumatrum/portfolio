@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { profile, services, slug, steps } from "../content";
-import { Arrow, AvailabilityBadge, BookButton, ContactCta, PrivacyNote, SectionTitle } from "../ui";
+import { profile, services, slug } from "../content";
+import { Arrow, AvailabilityBadge, BookButton, ContactCta, PrivacyNote, ProcessSection, SectionTitle } from "../ui";
 import { ServicesMotif } from "../art";
 
 export const metadata: Metadata = {
@@ -60,23 +60,7 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="border-t border-line py-16">
-        <SectionTitle>How it works</SectionTitle>
-        <ol className="mt-8 grid gap-6 sm:grid-cols-4">
-          {steps.map((p, i) => (
-            <li key={p.step}>
-              <p className="flex h-10 w-10 items-center justify-center rounded-full bg-sun/25 font-serif text-xl text-accent">
-                {i + 1}
-              </p>
-              <h3 className="mt-2 font-medium">{p.step}</h3>
-              <p className="mt-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted">
-          Pricing depends on what you need, so we&apos;ll agree it on the call before any work starts.
-        </p>
-      </section>
+      <ProcessSection />
 
       <PrivacyNote />
 

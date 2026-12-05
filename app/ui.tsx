@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { experience, featured, privacy, profile, projects } from "./content";
+import { experience, featured, privacy, profile, projects, steps } from "./content";
 
 export function SectionTitle({ children }: { children: React.ReactNode }) {
   return <h2 className="text-xs font-medium uppercase tracking-[0.18em] text-muted">{children}</h2>;
@@ -174,6 +174,29 @@ export function BookButton({ primary = false, label = "Book a free call" }: { pr
     >
       {label}
     </Link>
+  );
+}
+
+/** The project process (content.ts `steps`), on /services and every landing page. */
+export function ProcessSection() {
+  return (
+    <section className="border-t border-line py-16">
+      <SectionTitle>How we&apos;d work together</SectionTitle>
+      <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+        {steps.map((p, i) => (
+          <li key={p.step}>
+            <p className="flex h-10 w-10 items-center justify-center rounded-full bg-sun/25 font-serif text-xl text-accent">
+              {i + 1}
+            </p>
+            <h3 className="mt-2 font-medium">{p.step}</h3>
+            <p className="mt-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted">
+        Pricing depends on what you need, so we&apos;ll agree it before any work starts. You see it working before you commit to the full build.
+      </p>
+    </section>
   );
 }
 

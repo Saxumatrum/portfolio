@@ -92,11 +92,14 @@ export const services = [
   },
 ];
 
+// How a project runs, shown on /services and every landing page (ProcessSection in ui.tsx).
 export const steps = [
-  { step: "Call", text: "A free call about what you need. I'll tell you honestly if AI is the right fit." },
-  { step: "Scope", text: "A short written plan: what gets built, how long it takes, what it costs." },
-  { step: "Build", text: "Working versions you can try as I go, not one big reveal at the end." },
-  { step: "Hand over", text: "Your code, your accounts, and clear notes on how to run it." },
+  { step: "Free call", text: "We talk through what's taking up your time. I'll tell you honestly whether AI is the right fit, and if it isn't." },
+  { step: "Proof of concept", text: "A small working version built on your own information, like your menu, price list or documents, so you can see it work before committing to the full build." },
+  { step: "Plan and price", text: "A short written plan: what gets built, how long it takes and a fixed price, agreed before the main work starts." },
+  { step: "Build", text: "Working versions you can try as I go, not one big reveal at the end. You tell me what to change." },
+  { step: "Test on real questions", text: "We try it on the questions your customers actually ask, check every answer, and fix what it gets wrong before anyone outside sees it." },
+  { step: "Launch and look after it", text: "It goes live, and you get your code, your accounts and clear notes on how it runs. I'm on hand to adjust it as your business changes." },
 ];
 
 export const featured = {

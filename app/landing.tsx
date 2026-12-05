@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { profile } from "./content";
-import { Arrow, BookButton, ContactCta, PrivacyNote, SectionTitle } from "./ui";
+import { Arrow, BookButton, ContactCta, PrivacyNote, ProcessSection, SectionTitle } from "./ui";
 
 const SITE = "https://www.adjetei.com";
 
@@ -103,6 +103,8 @@ export function LandingPage({ l }: { l: Landing }) {
           {l.demo.label} <Arrow />
         </a>
       </section>
+
+      <ProcessSection />
 
       <section className="border-t border-line py-16">
         <SectionTitle>Questions</SectionTitle>
