@@ -3,6 +3,7 @@ import { Inter, Newsreader } from "next/font/google";
 import "./globals.css";
 import { profile, services } from "./content";
 import { SiteHeader } from "./nav";
+import { ChristmasBanner, Snow } from "./christmas";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -76,9 +77,11 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: `try{localStorage.setItem("theme","light")}catch(e){}` }} />
       </head>
       <body className={`${inter.variable} ${newsreader.variable} antialiased`}>
+        <Snow count={22} page />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <div className="mx-auto max-w-3xl px-5 sm:px-8">
           <SiteHeader />
+          <ChristmasBanner />
           <main>{children}</main>
           <footer className="flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
             <span>

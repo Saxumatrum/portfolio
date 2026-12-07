@@ -67,3 +67,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .drift, .drift-slow, .twinkle { animation: none; }
 }
+
+/* Christmas 2026 (app/christmas.tsx): falling snow, off for anyone who prefers reduced motion. */
+@keyframes snowfall {
+  from { transform: translate3d(0, -10px, 0); }
+  50% { transform: translate3d(12px, 50vh, 0); }
+  to { transform: translate3d(-6px, 105vh, 0); }
+}
+.snowflake { animation: snowfall linear infinite; opacity: .85; }
+@media (prefers-reduced-motion: reduce) { .snowflake { display: none; } }
