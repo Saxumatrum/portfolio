@@ -23,7 +23,7 @@ export const profile = {
 export const pitch = {
   title: "Practical AI that takes the",
   accent: "busywork off your hands.",
-  text: "Assistants that answer your customers and get them booked in, answers from your own documents, data entry that does itself, a support inbox that sorts itself, or a full AI product built from scratch. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
+  text: "An assistant that answers your customers and books them in, day and night. Or document search, data entry and support triage that run themselves. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
 };
 
 // Short data note on /services and the landing pages. Only promises that hold for every build.

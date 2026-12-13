@@ -1,10 +1,19 @@
 import Link from "next/link";
 import { AboutMotif, HeroArt, ServicesMotif, WorkMotif } from "./art";
-import { experience, featured, pitch, profile, projects, services, slug } from "./content";
+import { experience, featured, pitch, profile, projects } from "./content";
+import { defaultTrust } from "./landing";
 import { Arrow, AvailabilityBadge, BookButton } from "./ui";
 
 // Home is a front door: who I am, then three ways in. Detail lives on the
 // other pages so this one never turns into a long scroll.
+const forWho: [string, string][] = [
+  ["Restaurants", "/restaurant-booking-assistant"],
+  ["Salons and clinics", "/salon-clinic-booking-assistant"],
+  ["Trades", "/trades-booking-assistant"],
+  ["Invoices and paperwork", "/automate-invoice-data-entry"],
+  ["Everything else", "/services"],
+];
+
 export default function Home() {
   const demos = projects.filter((p) => p.demo).length;
   const now = experience[0];
@@ -60,10 +69,19 @@ export default function Home() {
               </a>
             )}
           </div>
-          <p className="mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm">
-            {services.map((s) => (
-              <Link key={s.title} href={`/services#${slug(s.title)}`} className="group font-medium text-accent">
-                {s.short} <Arrow />
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+            {defaultTrust.map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <span aria-hidden className="text-accent">✓</span> {t}
+              </li>
+            ))}
+          </ul>
+          {/* Send each kind of business straight to the page written for it. */}
+          <p className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
+            <span className="text-muted">For</span>
+            {forWho.map(([label, href]) => (
+              <Link key={href} href={href} className="group font-medium text-accent">
+                {label} <Arrow />
               </Link>
             ))}
           </p>
