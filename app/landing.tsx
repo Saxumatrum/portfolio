@@ -17,7 +17,7 @@ export type Landing = {
   /** Short honest promises under the hero buttons. Only things offer.md backs. */
   trust?: string[];
   /** A short exchange in the live demo, shown beside the headline. Must match the demo's real data. */
-  sample?: { caption: string; lines: ["guest" | "ai", string][] };
+  sample?: ChatSample;
   /** "The options you have now": what the visitor does today and why each falls short. */
   options?: { title: string; points: string[] }[];
   problemsTitle?: string;
@@ -89,32 +89,7 @@ export function LandingPage({ l }: { l: Landing }) {
             ))}
           </ul>
         </div>
-        {l.sample && (
-          <a
-            href={l.demo.href}
-            className="block rounded-2xl border border-line bg-card p-5 shadow-sm transition hover:shadow-md"
-            aria-label={`${l.sample.caption}. Open the live demo`}
-          >
-            <p className="text-xs uppercase tracking-wide text-muted">{l.sample.caption}</p>
-            <div className="mt-4 space-y-3">
-              {l.sample.lines.map(([who, text], i) => (
-                <p
-                  key={i}
-                  className={
-                    who === "guest"
-                      ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-4 py-2.5 text-[14px] leading-snug text-white"
-                      : "max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-background px-4 py-2.5 text-[14px] leading-snug"
-                  }
-                >
-                  {text}
-                </p>
-              ))}
-            </div>
-            <p className="mt-4 text-sm font-medium text-accent">
-              Try it yourself <Arrow />
-            </p>
-          </a>
-        )}
+        {l.sample && <DemoChat sample={l.sample} href={l.demo.href} />}
       </section>
 
       {l.options && (
@@ -207,6 +182,38 @@ export function LandingPage({ l }: { l: Landing }) {
 
       <ContactCta />
     </>
+  );
+}
+
+export type ChatSample = { caption: string; lines: ["guest" | "ai", string][] };
+
+/** A short exchange from a live demo, as a card that opens the demo. */
+export function DemoChat({ sample, href }: { sample: ChatSample; href: string }) {
+  return (
+    <a
+      href={href}
+      className="block rounded-2xl border border-line bg-card p-5 shadow-sm transition hover:shadow-md"
+      aria-label={`${sample.caption}. Open the live demo`}
+    >
+      <p className="text-xs uppercase tracking-wide text-muted">{sample.caption}</p>
+      <div className="mt-4 space-y-3">
+        {sample.lines.map(([who, text], i) => (
+          <p
+            key={i}
+            className={
+              who === "guest"
+                ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-4 py-2.5 text-[14px] leading-snug text-white"
+                : "max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-background px-4 py-2.5 text-[14px] leading-snug"
+            }
+          >
+            {text}
+          </p>
+        ))}
+      </div>
+      <p className="mt-4 text-sm font-medium text-accent">
+        Try it yourself <Arrow />
+      </p>
+    </a>
   );
 }
 

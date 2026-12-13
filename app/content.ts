@@ -19,11 +19,23 @@ export const profile = {
   hiring: "Open to AI / ML engineering roles · remote",
 };
 
-// Home hero: the whole offer, not one niche. The chips under it come from `services`.
+// Home hero: for clients (2026-12-13: user dropped recruiters as a home-page audience; they have /hire).
+// Leads with one concrete outcome, the booking assistant; the other services are one line.
 export const pitch = {
-  title: "Practical AI that takes the",
-  accent: "busywork off your hands.",
-  text: "An assistant that answers your customers and books them in, day and night. Or document search, data entry and support triage that run themselves. Built by an AI engineer with an MSc in AI and seven years shipping production software.",
+  title: "An AI assistant that answers your customers and",
+  accent: "gets them booked in.",
+  text: "On your website or WhatsApp, day and night, from your own menu, prices and rules. Anything unusual comes straight to you. I also build document search, data entry and support triage that run themselves.",
+};
+
+// Beside the home headline. Same exchange as the restaurant page; must match the FrontDesk demo's data.
+export const homeSample = {
+  caption: "In the demo: Ember & Fig, a made-up restaurant",
+  lines: [
+    ["guest", "Is the squash vegan?"],
+    ["ai", "Yes, the ember-roast squash with romesco is vegan. It contains nuts and sulphites, so tell me if anyone has an allergy."],
+    ["guest", "Great. Table for 12 on Friday?"],
+    ["ai", "Groups over 8 are booked by our team. I'll pass them your details with a short summary so they can get back to you."],
+  ] as ["guest" | "ai", string][],
 };
 
 // Short data note on /services and the landing pages. Only promises that hold for every build.

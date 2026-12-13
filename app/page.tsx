@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { AboutMotif, HeroArt, ServicesMotif, WorkMotif } from "./art";
-import { experience, featured, pitch, profile, projects } from "./content";
-import { defaultTrust } from "./landing";
+import { AboutMotif, ServicesMotif, WorkMotif } from "./art";
+import { experience, featured, homeSample, pitch, profile, projects } from "./content";
+import { DemoChat, defaultTrust } from "./landing";
 import { Arrow, AvailabilityBadge, BookButton } from "./ui";
 
 // Home is a front door: who I am, then three ways in. Detail lives on the
@@ -55,9 +55,9 @@ export default function Home() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted">{pitch.text}</p>
           <div className="mt-8 flex flex-wrap gap-3 text-sm">
-            <Link href="/work" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
-              Try the live demos
-            </Link>
+            <a href="/play/frontdesk" className="rounded-full bg-accent px-5 py-2.5 font-medium text-white hover:opacity-90">
+              Try the live demo
+            </a>
             {profile.booking ? (
               <BookButton />
             ) : (
@@ -86,7 +86,7 @@ export default function Home() {
             ))}
           </p>
         </div>
-        <HeroArt className="mx-auto w-full max-w-[22rem] md:max-w-none" />
+        <DemoChat sample={homeSample} href="/play/frontdesk" />
       </section>
 
       <section className="grid gap-4 pb-20 sm:grid-cols-3">
