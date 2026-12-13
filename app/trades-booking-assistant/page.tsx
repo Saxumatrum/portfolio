@@ -12,6 +12,20 @@ const l: Landing = {
     "An assistant on your website or WhatsApp that answers enquiries while you're on a job. It quotes only your own prices, checks you cover the postcode, books a morning or afternoon visit, and passes emergencies and big quotes to you with the details already taken.",
   mailSubject: "Booking assistant for my trade business",
   askLabel: "Ask about your business",
+  sample: {
+    caption: "In the demo: Brightwell, a made-up plumbing and heating firm",
+    lines: [
+      ["guest", "How much is a boiler service? I'm in N7."],
+      ["ai", "N7 is in our area. A boiler service is £95 fixed, about an hour with a Gas Safe engineer. Morning (8 to 12) or afternoon (12 to 5)?"],
+      ["guest", "Actually I can smell gas."],
+      ["ai", "Please leave the property now and don't use switches or flames. Call the National Gas Emergency Service on 0800 111 999. I've flagged this to the office as urgent."],
+    ],
+  },
+  options: [
+    { title: "Answer on the job", points: ["Hands full, under a sink", "Can't quote from a ladder", "The customer rings the next firm"] },
+    { title: "Let it go to voicemail", points: ["Most people don't leave a message", "Callbacks eat your evening", "Emergencies wait with everything else"] },
+    { title: "Pay for an answering service", points: ["They don't know your prices", "They take a message, not a booking", "You still call everyone back"] },
+  ],
   problems: [
     ["You can't answer from under a sink", "The phone rings while your hands are full, and the customer rings the next firm on the list."],
     ["The same questions, all day", "How much is a boiler service? Do you cover my area? Can you come Thursday? Do you do bathrooms?"],

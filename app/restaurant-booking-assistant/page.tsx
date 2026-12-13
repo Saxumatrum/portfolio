@@ -12,6 +12,20 @@ const l: Landing = {
     "A host on your website or WhatsApp that answers guests' questions while your team is busy, or after you've closed, then gets them booked in. Already take bookings online? It sends guests to your booking page. If you don't, it can take the booking itself. It works from your own menu and rules, and passes anything unusual to you.",
   mailSubject: "Booking assistant for my restaurant",
   askLabel: "Ask about your restaurant",
+  sample: {
+    caption: "In the demo: Ember & Fig, a made-up restaurant",
+    lines: [
+      ["guest", "Is the squash vegan?"],
+      ["ai", "Yes, the ember-roast squash with romesco is vegan. It contains nuts and sulphites, so tell me if anyone has an allergy."],
+      ["guest", "Great. Table for 12 on Friday?"],
+      ["ai", "Groups over 8 are booked by our team. I'll pass them your details with a short summary so they can get back to you."],
+    ],
+  },
+  options: [
+    { title: "Answer every call yourself", points: ["The phone rings mid-service", "Someone leaves the pass to answer it", "Same five questions, every night"] },
+    { title: "Let it ring out", points: ["Most people don't leave a message", "They book the place that answered", "Callbacks wait until tomorrow"] },
+    { title: "Hire someone for the phone", points: ["A wage for evening calls", "Still can't answer at 2am", "Needs training on menu and allergens"] },
+  ],
   problems: [
     ["The phone rings during service", "Nobody can pick up at 8pm on a Friday, so the booking goes to whoever answers first."],
     ["The same questions, all day", "Are you open Monday? Is there parking? Is the lamb gluten-free? Can I bring the dog?"],

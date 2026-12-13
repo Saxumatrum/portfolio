@@ -194,7 +194,7 @@ export function ProcessSection() {
         ))}
       </ol>
       <p className="mt-10 max-w-xl text-[15px] leading-relaxed text-muted">
-        Pricing depends on what you need, so we&apos;ll agree it before any work starts. You see it working before you commit to the full build.
+        One fixed price, agreed in writing before the build starts. You see it working on your own information before you commit to anything.
       </p>
     </section>
   );

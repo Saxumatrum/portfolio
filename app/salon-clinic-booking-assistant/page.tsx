@@ -12,6 +12,20 @@ const l: Landing = {
     "A receptionist on your website or WhatsApp that answers clients' questions while you're with a client, or after you've closed, then gets them booked in. Already book online? It sends them to your booking page. If you don't, it can take the booking itself. It works from your own price list and rules, and passes anything it shouldn't handle to you.",
   mailSubject: "Booking assistant for my salon or clinic",
   askLabel: "Ask about your business",
+  sample: {
+    caption: "In the demo: Willow Room, a made-up salon and skin clinic",
+    lines: [
+      ["guest", "Can I book a full head colour for Saturday?"],
+      ["ai", "Full head colour is £95 and takes about 2 hours. It needs a free 5-minute patch test at least 48 hours before, unless you've had one here in the last 6 months. Have you?"],
+      ["guest", "No, not yet."],
+      ["ai", "Patch tests are walk-in during opening hours. Pop in for it by Thursday, then I can book your colour for Saturday."],
+    ],
+  },
+  options: [
+    { title: "Answer between clients", points: ["Gloves off, phone on", "The client in the chair waits", "Prices and patch tests explained again"] },
+    { title: "Let it go to voicemail", points: ["Most people don't leave a message", "They book wherever answers", "Evenings fill up with callbacks"] },
+    { title: "Pay for reception cover", points: ["A wage for the busy hours", "Nobody there after closing", "Still needs your price list and rules"] },
+  ],
   problems: [
     ["You can't answer mid-appointment", "Your hands are busy, the phone rings out, and the client books somewhere that picked up."],
     ["The same questions, every day", "How much is a full head of highlights? Do you do patch tests? Is there parking? Are you open Saturday?"],

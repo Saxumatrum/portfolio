@@ -14,6 +14,12 @@ export type Landing = {
   intro: string;
   mailSubject: string;
   askLabel: string;
+  /** Short honest promises under the hero buttons. Only things offer.md backs. */
+  trust?: string[];
+  /** A short exchange in the live demo, shown beside the headline. Must match the demo's real data. */
+  sample?: { caption: string; lines: ["guest" | "ai", string][] };
+  /** "The options you have now": what the visitor does today and why each falls short. */
+  options?: { title: string; points: string[] }[];
   problemsTitle?: string;
   problems: [string, string][];
   doesTitle: string;
@@ -49,28 +55,92 @@ export function LandingPage({ l }: { l: Landing }) {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
-      <section className="pb-14 pt-14 sm:pt-20">
-        <p className="text-sm text-muted">
-          <Link href="/services" className="hover:text-foreground">Services</Link> / {l.crumb}
-        </p>
-        <h1 className="mt-4 font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-5xl">{l.h1}</h1>
-        <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{l.intro}</p>
-        <div className="mt-8 flex flex-wrap gap-3">
+      <section className="grid gap-10 pb-14 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_1fr] lg:items-center">
+        <div>
+          <p className="text-sm text-muted">
+            <Link href="/services" className="hover:text-foreground">Services</Link> / {l.crumb}
+          </p>
+          <h1 className="mt-4 font-serif text-[2.6rem] leading-[1.05] tracking-tight sm:text-5xl">{l.h1}</h1>
+          <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">{l.intro}</p>
+          {/* One main action (the demo), one secondary (a call). Email stays in the footer CTA. */}
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a
+              href={l.demo.href}
+              className="inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+            >
+              Try the live demo
+            </a>
+            {profile.booking ? (
+              <BookButton />
+            ) : (
+              <a
+                href={`mailto:${profile.email}?subject=${encodeURIComponent(l.mailSubject)}`}
+                className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
+              >
+                {l.askLabel}
+              </a>
+            )}
+          </div>
+          <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
+            {(l.trust ?? defaultTrust).map((t) => (
+              <li key={t} className="flex items-center gap-1.5">
+                <span aria-hidden className="text-accent">✓</span> {t}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {l.sample && (
           <a
             href={l.demo.href}
-            className="inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
+            className="block rounded-2xl border border-line bg-card p-5 shadow-sm transition hover:shadow-md"
+            aria-label={`${l.sample.caption}. Open the live demo`}
           >
-            Try the live demo
+            <p className="text-xs uppercase tracking-wide text-muted">{l.sample.caption}</p>
+            <div className="mt-4 space-y-3">
+              {l.sample.lines.map(([who, text], i) => (
+                <p
+                  key={i}
+                  className={
+                    who === "guest"
+                      ? "ml-auto max-w-[85%] rounded-2xl rounded-br-sm bg-accent px-4 py-2.5 text-[14px] leading-snug text-white"
+                      : "max-w-[90%] rounded-2xl rounded-bl-sm border border-line bg-background px-4 py-2.5 text-[14px] leading-snug"
+                  }
+                >
+                  {text}
+                </p>
+              ))}
+            </div>
+            <p className="mt-4 text-sm font-medium text-accent">
+              Try it yourself <Arrow />
+            </p>
           </a>
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent(l.mailSubject)}`}
-            className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
-          >
-            {l.askLabel}
-          </a>
-          <BookButton />
-        </div>
+        )}
       </section>
+
+      {l.options && (
+        <section className="border-t border-line py-16">
+          <SectionTitle>The options you have now</SectionTitle>
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {l.options.map((o) => (
+              <div key={o.title} className="rounded-2xl border border-line bg-card p-6">
+                <h2 className="font-serif text-xl">{o.title}</h2>
+                <ul className="mt-3 space-y-2">
+                  {o.points.map((pt) => (
+                    <li key={pt} className="flex gap-2 text-[15px] leading-relaxed text-muted">
+                      <span aria-hidden className="text-accent">✕</span> {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-8 font-serif text-2xl">There&apos;s a fourth option.</p>
+          <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
+            An assistant that answers from your own information, day and night, and hands you anything it shouldn&apos;t
+            handle.
+          </p>
+        </section>
+      )}
 
       <section className="border-t border-line py-16">
         <SectionTitle>{l.problemsTitle ?? "Sound familiar?"}</SectionTitle>
@@ -107,6 +177,21 @@ export function LandingPage({ l }: { l: Landing }) {
       <ProcessSection />
 
       <section className="border-t border-line py-16">
+        <SectionTitle>Who builds it</SectionTitle>
+        <div className="mt-6 max-w-2xl space-y-4 text-[15px] leading-relaxed">
+          <p>
+            Hi, I&apos;m Adjetei. I&apos;m an AI engineer in London with an MSc in AI and seven years shipping production
+            software. I&apos;m a sole trader, so the person on your first call is the person who builds your assistant
+            and looks after it afterwards.
+          </p>
+          <p className="text-muted">
+            Every demo on this site is something I built and run. Try one before we talk, and ask it the awkward
+            questions your customers ask.
+          </p>
+        </div>
+      </section>
+
+      <section className="border-t border-line py-16">
         <SectionTitle>Questions</SectionTitle>
         <div className="mt-8 space-y-6">
           {l.faqs.map(([q, a]) => (
@@ -125,6 +210,13 @@ export function LandingPage({ l }: { l: Landing }) {
   );
 }
 
+/** Shown under the hero buttons unless a page sets its own. Every line must stay true (offer.md). */
+export const defaultTrust = [
+  "Free 30-minute call",
+  "See it work on your own information first",
+  "Fixed price, agreed before work starts",
+];
+
 /** Same where-and-how-much answers on every landing page. */
 export const commonFaqs: [string, string][] = [
   [
@@ -137,6 +229,6 @@ export const commonFaqs: [string, string][] = [
   ],
   [
     "How much does it cost?",
-    "It depends on what you need, so we agree a fixed price on a free call before any work starts.",
+    "A fixed price, agreed in writing before any work starts, so there are no surprises. It depends on what you need, so we work it out on a free call, after you've seen the proof of concept on your own information.",
   ],
 ];
