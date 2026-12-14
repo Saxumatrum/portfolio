@@ -4,6 +4,8 @@ import "./globals.css";
 import { profile, services } from "./content";
 import { SiteHeader } from "./nav";
 import { ChristmasBanner, Snow } from "./christmas";
+import { AdsTag } from "./ads";
+import { ADS_INIT } from "./ads-init";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -75,6 +77,7 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: `try{localStorage.setItem("theme","light")}catch(e){}` }} />
+        {ADS_INIT && <script dangerouslySetInnerHTML={{ __html: ADS_INIT }} />}
       </head>
       <body className={`${inter.variable} ${newsreader.variable} antialiased`}>
         <Snow count={22} page />
@@ -94,6 +97,7 @@ export default function RootLayout({
             </span>
           </footer>
         </div>
+        <AdsTag />
       </body>
     </html>
   );
