@@ -6,7 +6,8 @@ import { useEffect, useSyncExternalStore } from "react";
 
 // Google Ads conversion tracking. Does nothing until NEXT_PUBLIC_GADS_ID is set in Vercel.
 //   NEXT_PUBLIC_GADS_ID    e.g. AW-123456789 (Google Ads > Goals > Conversions > tag setup)
-//   NEXT_PUBLIC_GADS_LEAD  e.g. AW-123456789/AbC-dEfGh  "Lead": opened /book or clicked an email link
+//   NEXT_PUBLIC_GADS_LEAD  optional, e.g. AW-123456789/AbC-dEfGh  "Lead": clicked an email link
+//   (Opening /book is counted by Google itself: the "Book appointment" conversion is URL-based, fed by page_view.)
 //   NEXT_PUBLIC_GADS_DEMO  optional, same format        "Demo": clicked through to a /play demo
 // UK PECR/GDPR: ad cookies stay off (Consent Mode v2 "denied") until the visitor clicks Allow.
 const ID = process.env.NEXT_PUBLIC_GADS_ID;
@@ -66,9 +67,11 @@ export function AdsTag() {
     return () => document.removeEventListener("click", onClick, true);
   }, []);
 
-  // Reaching the booking page is the closest we can see to a booked call (the calendar is a Google iframe).
+  // Report every page, including client-side navigations, so Google's URL-based "Book appointment" conversion
+  // (page starting with /book) sees visitors who click through to the booking page.
   useEffect(() => {
-    if (ID && path === "/book") convert(LEAD);
+    if (!ID) return;
+    gtag("event", "page_view", { send_to: ID, page_location: location.href, page_title: document.title });
   }, [path]);
 
   if (!ID) return null;
