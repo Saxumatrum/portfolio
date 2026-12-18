@@ -6,6 +6,7 @@ import { SiteHeader } from "./nav";
 import { ChristmasBanner, Snow } from "./christmas";
 import { AdsTag } from "./ads";
 import { ADS_INIT } from "./ads-init";
+import Script from "next/script";
 
 const inter = Inter({
   variable: "--font-inter",
@@ -98,6 +99,8 @@ export default function RootLayout({
           </footer>
         </div>
         <AdsTag />
+        {/* Vercel Web Analytics: cookieless visitor stats (needs Analytics enabled on the Vercel project) */}
+        <Script src="/_vercel/insights/script.js" strategy="afterInteractive" />
       </body>
     </html>
   );
