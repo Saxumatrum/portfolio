@@ -1,6 +1,6 @@
 import Link from "next/link";
-import { profile } from "./content";
-import { Arrow, BookButton, ContactCta, PrivacyNote, ProcessSection, SectionTitle } from "./ui";
+import { EnquiryForm } from "./enquiry";
+import { Arrow, ContactCta, PrivacyNote, ProcessSection, SectionTitle } from "./ui";
 
 const SITE = "https://www.adjetei.com";
 
@@ -26,6 +26,8 @@ export type Landing = {
   does: string[];
   demo: { href: string; label: string; text: string };
   faqs: [string, string][];
+  /** Placeholder for the form's "what takes up your time?" box. */
+  formHint?: string;
 };
 
 export function LandingPage({ l }: { l: Landing }) {
@@ -70,16 +72,12 @@ export function LandingPage({ l }: { l: Landing }) {
             >
               Try the live demo
             </a>
-            {profile.booking ? (
-              <BookButton />
-            ) : (
-              <a
-                href={`mailto:${profile.email}?subject=${encodeURIComponent(l.mailSubject)}`}
-                className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
-              >
-                {l.askLabel}
-              </a>
-            )}
+            <a
+              href="#enquire"
+              className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
+            >
+              See it on your business
+            </a>
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
             {(l.trust ?? defaultTrust).map((t) => (
@@ -90,6 +88,17 @@ export function LandingPage({ l }: { l: Landing }) {
           </ul>
         </div>
         {l.sample && <DemoChat sample={l.sample} href={l.demo.href} />}
+      </section>
+
+      <section id="enquire" className="scroll-mt-6 border-t border-line py-16">
+        <SectionTitle>See it on your own business</SectionTitle>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
+          Leave your details and I&apos;ll show you a working version on your own information. No call needed to
+          start.
+        </p>
+        <div className="mt-8 max-w-2xl">
+          <EnquiryForm page={l.path} hint={l.formHint ?? "e.g. the same questions on the phone every day"} />
+        </div>
       </section>
 
       {l.options && (

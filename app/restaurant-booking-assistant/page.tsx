@@ -46,6 +46,7 @@ const l: Landing = {
     label: "Open the FrontDesk demo",
     text: "FrontDesk is a working demo for Ember & Fig, a made-up restaurant. Ask it whether the squash is vegan, book a table for Friday, or ask about a party of twelve and watch it hand you to the team. The owner's view shows each booking and every step the AI took.",
   },
+  formHint: "e.g. allergen questions and booking calls during service",
   faqs: [
     [
       "Will it make things up about my menu or allergens?",

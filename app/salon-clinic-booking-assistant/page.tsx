@@ -46,6 +46,7 @@ const l: Landing = {
     label: "Open the salon and clinic demo",
     text: "The demo is set up for Willow Room, a made-up hair, beauty and skin clinic with four team members. Ask for a cut with a particular stylist, book a colour and watch it check for a patch test, ask for microneedling and see it offer a consultation first, or ask a pregnancy question and watch it pass you to the nurse instead of guessing. The owner's view shows each appointment and every step the AI took.",
   },
+  formHint: "e.g. price and treatment questions while I'm with a client",
   faqs: [
     [
       "Will it give clients medical or treatment advice?",

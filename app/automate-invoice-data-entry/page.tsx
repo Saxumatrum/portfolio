@@ -32,6 +32,7 @@ const l: Landing = {
     label: "Open the Extractly demo",
     text: "Extractly is a working demo. Upload an invoice, a receipt or a CV as a PDF or image, and it fills in an editable form with what it found. Fix anything you like, then export it as CSV or JSON.",
   },
+  formHint: "e.g. typing supplier invoices into a spreadsheet every week",
   faqs: [
     [
       "How accurate is it?",

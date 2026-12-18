@@ -46,6 +46,7 @@ const l: Landing = {
     label: "Open the trades demo",
     text: "The demo is set up for Brightwell, a made-up plumbing and heating firm. Ask for a price, give a postcode and book a visit, ask for a quote on a new bathroom, or say you can smell gas and watch it go straight to the safety advice and an urgent hand-off. The owner's view shows each job and every step the AI took.",
   },
+  formHint: "e.g. missed calls while I'm on a job, quoting the same jobs",
   faqs: [
     [
       "Will it quote prices I haven't agreed?",
