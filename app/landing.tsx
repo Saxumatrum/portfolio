@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { EnquiryForm } from "./enquiry";
 import { Arrow, ContactCta, PrivacyNote, ProcessSection, SectionTitle } from "./ui";
+import type { ReactNode } from "react";
 
 const SITE = "https://www.adjetei.com";
 
@@ -28,6 +29,18 @@ export type Landing = {
   faqs: [string, string][];
   /** Placeholder for the form's "what takes up your time?" box. */
   formHint?: string;
+  /** Main hero button; defaults to the live demo. */
+  primary?: { href: string; label: string };
+  /** Shown beside the headline when there is no chat sample. */
+  visual?: ReactNode;
+  /** Line under "There's a fourth option." */
+  fourth?: string;
+  /** Replaces the AI build steps. */
+  steps?: { step: string; text: string }[];
+  /** Replaces the AI data/privacy section. */
+  ownership?: { title: string; text: string }[];
+  /** Replaces the "Who builds it" paragraph's middle sentence. */
+  builds?: string;
 };
 
 export function LandingPage({ l }: { l: Landing }) {
@@ -67,17 +80,19 @@ export function LandingPage({ l }: { l: Landing }) {
           {/* One main action (the demo), one secondary (a call). Email stays in the footer CTA. */}
           <div className="mt-8 flex flex-wrap gap-3">
             <a
-              href={l.demo.href}
+              href={l.primary?.href ?? l.demo.href}
               className="inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90"
             >
-              Try the live demo
+              {l.primary?.label ?? "Try the live demo"}
             </a>
-            <a
-              href="#enquire"
-              className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
-            >
-              See it on your business
-            </a>
+            {!l.primary && (
+              <a
+                href="#enquire"
+                className="inline-block rounded-full border border-line px-5 py-2.5 text-sm font-medium hover:bg-card"
+              >
+                See it on your business
+              </a>
+            )}
           </div>
           <ul className="mt-5 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted">
             {(l.trust ?? defaultTrust).map((t) => (
@@ -87,7 +102,7 @@ export function LandingPage({ l }: { l: Landing }) {
             ))}
           </ul>
         </div>
-        {l.sample && <DemoChat sample={l.sample} href={l.demo.href} />}
+        {l.sample ? <DemoChat sample={l.sample} href={l.demo.href} /> : l.visual}
       </section>
 
       <section id="enquire" className="scroll-mt-6 border-t border-line py-16">
@@ -120,8 +135,8 @@ export function LandingPage({ l }: { l: Landing }) {
           </div>
           <p className="mt-8 font-serif text-2xl">There&apos;s a fourth option.</p>
           <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">
-            An assistant that answers from your own information, day and night, and hands you anything it shouldn&apos;t
-            handle.
+            {l.fourth ??
+              "An assistant that answers from your own information, day and night, and hands you anything it shouldn't handle."}
           </p>
         </section>
       )}
@@ -158,15 +173,15 @@ export function LandingPage({ l }: { l: Landing }) {
         </a>
       </section>
 
-      <ProcessSection />
+      <ProcessSection steps={l.steps} />
 
       <section className="border-t border-line py-16">
         <SectionTitle>Who builds it</SectionTitle>
         <div className="mt-6 max-w-2xl space-y-4 text-[15px] leading-relaxed">
           <p>
             Hi, I&apos;m Adjetei. I&apos;m an AI engineer in London with an MSc in AI and seven years shipping production
-            software. I&apos;m a sole trader, so the person on your first call is the person who builds your assistant
-            and looks after it afterwards.
+            software. I&apos;m a sole trader, so the person on your first call is the person who{" "}
+            {l.builds ?? "builds your assistant"} and looks after it afterwards.
           </p>
           <p className="text-muted">
             Every demo on this site is something I built and run. Try one before we talk, and ask it the awkward
@@ -187,7 +202,7 @@ export function LandingPage({ l }: { l: Landing }) {
         </div>
       </section>
 
-      <PrivacyNote />
+      {l.ownership ? <OwnershipNote items={l.ownership} /> : <PrivacyNote />}
 
       <ContactCta />
     </>
@@ -248,3 +263,19 @@ export const commonFaqs: [string, string][] = [
     "A fixed price, agreed in writing before any work starts, so there are no surprises. It depends on what you need, so we work it out on a free call, after you've seen the proof of concept on your own information.",
   ],
 ];
+
+function OwnershipNote({ items }: { items: { title: string; text: string }[] }) {
+  return (
+    <section className="border-t border-line py-16">
+      <SectionTitle>You own it</SectionTitle>
+      <div className="mt-8 grid gap-x-8 gap-y-6 sm:grid-cols-2">
+        {items.map((p) => (
+          <div key={p.title}>
+            <h3 className="font-medium">{p.title}</h3>
+            <p className="mt-1 text-[15px] leading-relaxed text-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}

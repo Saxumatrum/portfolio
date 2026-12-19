@@ -102,6 +102,13 @@ export const services = [
       "Take an idea to a live app with accounts, a database, notifications and AI at the core, then hand it over in a state you can keep running.",
     proof: { name: "Unstuck", href: "/work#unstuck" },
   },
+  {
+    title: "A website that works on phones",
+    short: "Websites",
+    pitch:
+      "A fast, secure site for your business that reads properly on any phone, with your menu or prices as real pages instead of PDFs and a clear Book or Order button linked to the system you already use.",
+    proof: { name: "before and after", href: "/small-business-website" },
+  },
 ];
 
 // How a project runs, shown on /services and every landing page (ProcessSection in ui.tsx).

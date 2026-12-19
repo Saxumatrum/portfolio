@@ -178,12 +178,13 @@ export function BookButton({ primary = false, label = "Book a free call" }: { pr
 }
 
 /** The project process (content.ts `steps`), on /services and every landing page. */
-export function ProcessSection() {
+export function ProcessSection({ steps: own }: { steps?: { step: string; text: string }[] } = {}) {
+  const list = own ?? steps;
   return (
     <section className="border-t border-line py-16">
       <SectionTitle>How we&apos;d work together</SectionTitle>
       <ol className="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
-        {steps.map((p, i) => (
+        {list.map((p, i) => (
           <li key={p.step}>
             <p className="flex h-10 w-10 items-center justify-center rounded-full bg-sun/25 font-serif text-xl text-accent">
               {i + 1}

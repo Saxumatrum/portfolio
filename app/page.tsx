@@ -11,6 +11,7 @@ const forWho: [string, string][] = [
   ["Salons and clinics", "/salon-clinic-booking-assistant"],
   ["Trades", "/trades-booking-assistant"],
   ["Invoices and paperwork", "/automate-invoice-data-entry"],
+  ["Websites", "/small-business-website"],
   ["Everything else", "/services"],
 ];
 

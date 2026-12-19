@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ["/salon-clinic-booking-assistant", 0.9],
     ["/trades-booking-assistant", 0.9],
     ["/automate-invoice-data-entry", 0.9],
+    ["/small-business-website", 0.9],
     ["/work", 0.8],
     ["/about", 0.6],
     ["/hire", 0.5],
