@@ -6,7 +6,7 @@ import { sendEnquiry, type EnquiryState } from "./enquiry-action";
 import { profile } from "./content";
 
 /** Short "show me it on my business" form. Sends an email to Adjetei; no call needed. */
-export function EnquiryForm({ page, hint }: { page: string; hint: string }) {
+export function EnquiryForm({ page, hint, button }: { page: string; hint: string; button?: string }) {
   const [state, action, pending] = useActionState<EnquiryState, FormData>(sendEnquiry, { ok: false });
   const [t] = useState(() => String(Date.now()));
 
@@ -47,7 +47,7 @@ export function EnquiryForm({ page, hint }: { page: string; hint: string }) {
           <input name="name" required maxLength={100} autoComplete="name" className={field} />
         </label>
         <label className="text-sm font-medium">
-          Business name
+          Business or project name
           <input name="business" required maxLength={150} autoComplete="organization" className={field} />
         </label>
       </div>
@@ -70,7 +70,7 @@ export function EnquiryForm({ page, hint }: { page: string; hint: string }) {
           disabled={pending}
           className="rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
         >
-          {pending ? "Sending…" : "Show me it on my business"}
+          {pending ? "Sending…" : (button ?? "Show me it on my business")}
         </button>
         {profile.booking && (
           <Link href="/book" className="text-sm text-muted hover:text-foreground">

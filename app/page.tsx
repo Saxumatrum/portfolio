@@ -12,7 +12,10 @@ const forWho: [string, string][] = [
   ["Trades", "/trades-booking-assistant"],
   ["Invoices and paperwork", "/automate-invoice-data-entry"],
   ["Websites", "/small-business-website"],
-  ["Everything else", "/services"],
+];
+const forTeams: [string, string][] = [
+  ["AI apps, end to end", "/ai-app-development"],
+  ["Everything I build", "/services"],
 ];
 
 export default function Home() {
@@ -30,7 +33,7 @@ export default function Home() {
     {
       href: "/services",
       title: "Services",
-      text: "Customer assistants, document assistants, data entry, support triage and full AI products for your business.",
+      text: "Customer assistants, data entry and websites for small businesses, and AI apps built end to end for founders and teams.",
       Motif: ServicesMotif,
       tint: "bg-rose/15",
     },
@@ -78,14 +81,19 @@ export default function Home() {
             ))}
           </ul>
           {/* Send each kind of business straight to the page written for it. */}
-          <p className="mt-6 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm">
-            <span className="text-muted">For</span>
-            {forWho.map(([label, href]) => (
-              <Link key={href} href={href} className="group font-medium text-accent">
-                {label} <Arrow />
-              </Link>
-            ))}
-          </p>
+          {[
+            ["Small businesses", forWho],
+            ["Founders and teams", forTeams],
+          ].map(([who, links]) => (
+            <p key={who as string} className="mt-4 flex flex-wrap items-baseline gap-x-5 gap-y-2 text-sm first-of-type:mt-6">
+              <span className="text-muted">{who as string}:</span>
+              {(links as [string, string][]).map(([label, href]) => (
+                <Link key={href} href={href} className="group font-medium text-accent">
+                  {label} <Arrow />
+                </Link>
+              ))}
+            </p>
+          ))}
         </div>
         <DemoChat sample={homeSample} href="/play/frontdesk" />
       </section>

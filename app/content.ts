@@ -22,9 +22,9 @@ export const profile = {
 // Home hero: for clients (2026-12-13: user dropped recruiters as a home-page audience; they have /hire).
 // Leads with one concrete outcome, the booking assistant; the other services are one line.
 export const pitch = {
-  title: "An AI assistant that answers your customers and",
-  accent: "gets them booked in.",
-  text: "On your website or WhatsApp, day and night, from your own menu, prices and rules. Anything unusual comes straight to you. I also build document search, data entry and support triage that run themselves.",
+  title: "AI that does real work,",
+  accent: "from assistants to whole apps.",
+  text: "For small businesses: assistants that answer your customers, data entry that runs itself, and websites that work on phones. For founders and teams: AI apps built end to end, from idea to launch.",
 };
 
 // Beside the home headline. Same exchange as the restaurant page; must match the FrontDesk demo's data.
@@ -67,6 +67,7 @@ export const services = [
     pitch:
       "An assistant on your website or WhatsApp that answers menu, price and opening-hours questions, gets customers booked in, through your existing booking page or straight into your diary, and passes anything unusual to you with a one-line summary.",
     proof: { name: "FrontDesk", href: "/play/frontdesk" },
+    group: "small",
     more: [
       { name: "For restaurants", href: "/restaurant-booking-assistant" },
       { name: "For salons and clinics", href: "/salon-clinic-booking-assistant" },
@@ -79,6 +80,7 @@ export const services = [
     pitch:
       "An assistant that answers questions from your own policies, manuals or contracts, and shows the exact passage each answer came from, so your team can check it.",
     proof: { name: "docuchat", href: "/play/docuchat" },
+    group: "teams",
   },
   {
     title: "Automate data entry",
@@ -86,6 +88,7 @@ export const services = [
     pitch:
       "Turn invoices, receipts, CVs or forms into clean, checked data you can drop into a spreadsheet or your own system, instead of typing it in by hand.",
     proof: { name: "Extractly", href: "/play/extractly" },
+    group: "small",
     more: [{ name: "Invoices and receipts", href: "/automate-invoice-data-entry" }],
   },
   {
@@ -94,13 +97,15 @@ export const services = [
     pitch:
       "Sort incoming support tickets by urgency, find the right help article and draft a reply for a person to approve, with every step visible.",
     proof: { name: "TriagePilot", href: "/play/triagepilot" },
+    group: "teams",
   },
   {
-    title: "Build your AI product",
-    short: "Custom AI products",
+    title: "Build your AI product, end to end",
+    short: "AI apps and products",
     pitch:
-      "Take an idea to a live app with accounts, a database, notifications and AI at the core, then hand it over in a state you can keep running.",
-    proof: { name: "Unstuck", href: "/work#unstuck" },
+      "From idea to a live app: scoping, accounts, database, notifications and payments, the AI at the core with its guard rails, tests on your real data, launch and handover. Unstuck is the one I built for myself.",
+    proof: { name: "Unstuck", href: "/ai-app-development" },
+    group: "teams",
   },
   {
     title: "A website that works on phones",
@@ -108,6 +113,7 @@ export const services = [
     pitch:
       "A fast, secure site for your business that reads properly on any phone, with your menu or prices as real pages instead of PDFs and a clear Book or Order button linked to the system you already use.",
     proof: { name: "before and after", href: "/small-business-website" },
+    group: "small",
   },
 ];
 

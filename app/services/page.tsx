@@ -7,7 +7,7 @@ import { ServicesMotif } from "../art";
 export const metadata: Metadata = {
   title: "AI Services for Small Businesses — Adjetei Martey",
   description:
-    "Freelance AI development for businesses in the UK and worldwide: booking and enquiry assistants for restaurants, salons, clinics and trades, chat-with-your-documents, automated data entry, support triage and custom AI apps. Free call to start.",
+    "Freelance AI engineer for businesses in the UK and worldwide: booking and enquiry assistants, automated data entry and websites for small businesses; end-to-end AI apps, document assistants and support triage for founders and teams. Free call to start.",
   alternates: { canonical: "/services" },
 };
 
@@ -21,8 +21,8 @@ export default function Services() {
           AI that does real work for your business.
         </h1>
         <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted">
-          I design and build AI tools for teams that want the hours back, not a science project. Every service
-          below has a working demo you can try before we talk.
+          For small businesses that want the hours back, and for founders and teams building an AI product. Every
+          service below has a working demo or a live product you can try before we talk.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <BookButton primary />
@@ -39,10 +39,17 @@ export default function Services() {
         </div>
       </section>
 
-      <section className="border-t border-line py-16">
-        <SectionTitle>What I can build for you</SectionTitle>
+      {(
+        [
+          ["small", "For small businesses", "Answer customers, stop retyping paperwork, and get a website that works on phones."],
+          ["teams", "For founders and teams", "AI apps built end to end, and AI added to the products and processes you already have."],
+        ] as const
+      ).map(([group, heading, blurb]) => (
+      <section key={group} className="border-t border-line py-16">
+        <SectionTitle>{heading}</SectionTitle>
+        <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">{blurb}</p>
         <div className="mt-8 grid gap-4 sm:grid-cols-2">
-          {services.map((s) => (
+          {services.filter((s) => s.group === group).map((s) => (
             <div key={s.title} id={slug(s.title)} className="flex scroll-mt-24 flex-col rounded-2xl border border-line bg-card p-6">
               <h2 className="font-serif text-2xl">{s.title}</h2>
               <p className="mt-3 flex-1 text-[15px] leading-relaxed text-muted">{s.pitch}</p>
@@ -59,6 +66,7 @@ export default function Services() {
           ))}
         </div>
       </section>
+      ))}
 
       <ProcessSection />
 

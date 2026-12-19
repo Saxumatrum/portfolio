@@ -41,6 +41,10 @@ export type Landing = {
   ownership?: { title: string; text: string }[];
   /** Replaces the "Who builds it" paragraph's middle sentence. */
   builds?: string;
+  /** Enquiry section wording; defaults suit small businesses. */
+  form?: { title: string; text: string; button: string };
+  /** Extra evidence shown before "See it working" (case studies, demo grid). */
+  proof?: ReactNode;
 };
 
 export function LandingPage({ l }: { l: Landing }) {
@@ -106,13 +110,17 @@ export function LandingPage({ l }: { l: Landing }) {
       </section>
 
       <section id="enquire" className="scroll-mt-6 border-t border-line py-16">
-        <SectionTitle>See it on your own business</SectionTitle>
+        <SectionTitle>{l.form?.title ?? "See it on your own business"}</SectionTitle>
         <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-muted">
-          Leave your details and I&apos;ll show you a working version on your own information. No call needed to
-          start.
+          {l.form?.text ??
+            "Leave your details and I'll show you a working version on your own information. No call needed to start."}
         </p>
         <div className="mt-8 max-w-2xl">
-          <EnquiryForm page={l.path} hint={l.formHint ?? "e.g. the same questions on the phone every day"} />
+          <EnquiryForm
+            page={l.path}
+            hint={l.formHint ?? "e.g. the same questions on the phone every day"}
+            button={l.form?.button}
+          />
         </div>
       </section>
 
@@ -164,6 +172,8 @@ export function LandingPage({ l }: { l: Landing }) {
           ))}
         </ul>
       </section>
+
+      {l.proof}
 
       <section className="border-t border-line py-16">
         <SectionTitle>See it working</SectionTitle>
